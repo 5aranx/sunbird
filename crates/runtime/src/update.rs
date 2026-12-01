@@ -33,14 +33,21 @@ use crate::{
       Permissions,
    },
 };
-/// This build's version, `<UTC commit date>-<short hash>` (`build.rs`).
-pub const VERSION: &str = env!("PHOENIX_VERSION");
+/// Older than every dated build, so this stepping stone always takes the
+/// site's loader.
+pub const VERSION: &str = "0.5.1";
 pub const SITE: &str = "https://sunbird.tools/";
 pub const ASSETS: &str = "https://assets.sunbird.tools/";
 
-/// Where `bundle-plugins.ts` reads the version from the loader the site ships.
 #[used]
-static MARKER: &str = concat!("phoenix-version:", env!("PHOENIX_VERSION"), ";");
+static MARKER: &str = "phoenix-version:0.5.1;";
+
+/// Loaders up to 0.6.0 take an update only if it carries the version marker
+/// `version.json` lists, so `bundle-plugins.ts` writes the site's version
+/// over the `#`s.
+#[used]
+static SITE_MARKER: [u8; 64] =
+   *b"phoenix-version:###############################################;";
 
 #[derive(serde::Deserialize)]
 struct Site {

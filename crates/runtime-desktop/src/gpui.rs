@@ -3248,7 +3248,7 @@ fn updates_card(b: &Builder) -> RawDiv {
    upd_card
 }
 
-const SERVER_INVITE: &str = "https://discord.gg/qbgpUg4ZFj";
+const SERVER_INVITE: &str = "https://discord.gg/sunbirdmod";
 
 fn server_row(b: &Builder) -> RawDiv {
    b.action_row(

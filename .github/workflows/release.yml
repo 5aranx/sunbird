@@ -34,9 +34,12 @@ jobs:
   site:
     name: Site
     permissions:
+      actions: read
       contents: read
       pages: write
       id-token: write
     needs: prepare
     if: ${{ needs.prepare.result == 'success' && needs.prepare.outputs.skip != 'true' }}
     uses: ./.github/workflows/site.yml # zizmor: ignore[self-repository]
+    secrets:
+      SIGNPATH_API_TOKEN: ${{ secrets.SIGNPATH_API_TOKEN }}

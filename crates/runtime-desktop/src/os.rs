@@ -632,7 +632,11 @@ mod linux {
       fn install(image: &Image<'static>, ix: &crate::located::LazyIndex<'_>) {
          skip_va_scaler(image, ix);
          allow_avdec_h264(image, ix);
-         offer_system_frames();
+         if std::env::var_os("SUNBIRD_NO_SYSTEM_FRAMES").is_some() {
+            log::info!("desktop video: SUNBIRD_NO_SYSTEM_FRAMES set, keeping zero-copy caps only");
+         } else {
+            offer_system_frames();
+         }
          install_primary_display(image, ix);
          let found = crate::located::WAYLAND_FRAME.get(ix);
          let found = match found {

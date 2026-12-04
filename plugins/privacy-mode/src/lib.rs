@@ -36,7 +36,7 @@ struct Options {
    #[setting(
       key = "enabled",
       title = "Enable Privacy Mode",
-      description = "Master toggle for concealing messages and media",
+      description = "Always conceal messages and media (even when not streaming)",
       default = true
    )]
    enabled:             bool,
@@ -122,10 +122,10 @@ fn apply(message: &Message) {
    if opts.conceal_messages
       && let Some(content) = message.content()
       && !content.is_empty()
-      && !(content.starts_with("||") && content.ends_with("||"))
+      && content != "||[sticker]||"
    {
       let escaped = content.replace("||", "\\|\\|");
-      message.set_content(&format!("||{escaped}||"));
+      let _ = message.set_content(&format!("||{escaped}||"));
    }
 }
 

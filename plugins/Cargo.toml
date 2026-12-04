@@ -28,6 +28,7 @@ members  = [
   "no-profile-themes",
   "no-reply-mention",
   "permissions-viewer",
+  "privacy-mode",
   "quick-delete",
   "platform-indicators",
   "read-all",
